@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>What Kind of Leader Are You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0a0b11; --void-2:#141621; --edge:rgba(255,255,255,.11);
+  --text:#eef0f7; --soft:rgba(238,240,247,.55);
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;
+  --ui:'Inter',system-ui,-apple-system,sans-serif;
+  --world:#0a0b11;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--ui);background:var(--void);color:var(--text);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .55s cubic-bezier(.4,0,.2,1);
+}
+body.world{background:var(--world)}
+.wrap{max-width:560px;margin:0 auto;padding:26px 18px 40px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.screen{display:none}
+.screen.on{display:block;animation:rise .45s cubic-bezier(.2,.7,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:.67rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,10vw,3rem);line-height:.98;letter-spacing:-.035em;margin-bottom:16px}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,6.6vw,2rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}
+h3{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:-.015em;margin-bottom:8px}
+p{margin-bottom:14px;font-size:.97rem}
+.dim{color:var(--soft)}
+.sm{font-size:.88rem}
+
+label{display:block;font-size:.67rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+input[type=text],textarea{
+  width:100%;font-family:var(--ui);font-size:1rem;color:var(--text);
+  background:rgba(255,255,255,.05);border:1.5px solid var(--edge);border-radius:14px;
+  padding:14px 16px;margin-bottom:18px;transition:border-color .18s
+}
+textarea{resize:none;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--text)}
+::placeholder{color:rgba(238,240,247,.28)}
+
+.btn{font-family:var(--ui);font-weight:600;font-size:.97rem;background:var(--text);color:var(--void);border:none;padding:17px 28px;cursor:pointer;width:100%;border-radius:100px;transition:transform .15s,opacity .18s}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.98)}
+.btn.inv{background:rgba(0,0,0,.24);color:#fff;backdrop-filter:blur(6px)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+.err{color:#ff6b6b;font-size:.86rem;margin:-8px 0 14px;display:none}
+.err.on{display:block}
+
+/* ---------- questions ---------- */
+.tick{display:flex;gap:4px;margin-bottom:26px}
+.tk{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;transition:background .35s}
+.tk.on{background:var(--text)}
+.ctx{font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(238,240,247,.8);margin-bottom:12px}
+.sit{font-family:var(--disp);font-weight:600;font-size:clamp(1.4rem,6.4vw,1.85rem);line-height:1.16;letter-spacing:-.028em;margin-bottom:26px}
+.opt{
+  display:block;width:100%;text-align:left;font-family:var(--ui);font-size:.96rem;font-weight:500;line-height:1.42;
+  color:var(--text);background:rgba(255,255,255,.045);border:1.5px solid var(--edge);
+  padding:16px 18px;margin-bottom:9px;border-radius:18px;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.opt:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.opt.flash{background:var(--text);color:var(--void);border-color:var(--text)}
+.opt[disabled]{cursor:default}
+
+/* the signature building at the bottom */
+.sig{display:flex;align-items:flex-end;gap:6px;height:58px;margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.sg{flex:1;border-radius:4px 4px 2px 2px;height:3px;transition:height .55s cubic-bezier(.34,1.4,.5,1),box-shadow .4s}
+.sg.hit{box-shadow:0 0 18px 1px currentColor}
+.sig-l{font-size:.63rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(238,240,247,.3);margin-top:9px;text-align:center}
+
+/* ---------- colour worlds ---------- */
+.world-num{font-size:.67rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:26px}
+.said{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,11vw,3.4rem);line-height:.95;letter-spacing:-.04em;color:#fff;margin-bottom:8px}
+.wname{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:30px}
+.tallybox{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.22)}
+.tallybox b{font-family:var(--disp);font-weight:800;font-size:4.2rem;line-height:.82;letter-spacing:-.05em;color:#fff}
+.tallybox span{font-size:.95rem;color:rgba(255,255,255,.8);line-height:1.35}
+.wtext{color:rgba(255,255,255,.93);font-size:1rem;line-height:1.5;margin-bottom:24px}
+.wrow{padding:15px 0;border-top:1px solid rgba(255,255,255,.19)}
+.wrow b{display:block;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
+.wrow span{font-size:.93rem;line-height:1.46;color:rgba(255,255,255,.93)}
+
+/* ---------- result ---------- */
+.chart{margin-bottom:22px}
+.brow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bname{width:98px;flex-shrink:0;font-size:.83rem;font-weight:600}
+.btrack{flex:1;height:11px;background:rgba(255,255,255,.09);border-radius:6px;overflow:hidden}
+.btrack i{display:block;height:100%;border-radius:6px;transform:scaleX(0);transform-origin:left;animation:gw .6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes gw{to{transform:scaleX(1)}}
+.bval{width:20px;text-align:right;font-size:.82rem;font-weight:700;color:var(--soft);flex-shrink:0}
+.res{border-left:3px solid;padding:4px 0 4px 16px;margin-bottom:22px}
+.res .lab{font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.res .nm{font-family:var(--disp);font-weight:800;font-size:1.55rem;line-height:1.05;letter-spacing:-.03em;margin-bottom:8px}
+.mrow{display:flex;align-items:center;gap:12px;border:1.5px solid var(--edge);border-radius:16px;padding:14px 15px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.mrow:hover{background:rgba(255,255,255,.05)}
+.mrow.sel{border-color:var(--text);background:rgba(255,255,255,.08)}
+.mrow .d{flex:1;font-size:.92rem;line-height:1.38}
+.mrow .slot{width:100px;flex-shrink:0;text-align:right;font-size:.81rem;font-weight:700;line-height:1.2}
+.mrow .slot.empty{color:rgba(238,240,247,.24);font-weight:500}
+.mrow.ok{border-color:#2ED6A0}
+.mrow.no{border-color:#ff7c7c}
+.mpool{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.mchip{font-family:var(--ui);font-size:.86rem;font-weight:600;color:var(--text);padding:11px 16px;border-radius:100px;border:1.5px solid var(--edge);background:rgba(255,255,255,.045);cursor:pointer;transition:border-color .15s,transform .15s}
+.mchip:hover{border-color:var(--text);transform:translateY(-1px)}
+.mchip.used{display:none}
+.mchip:focus-visible,.mrow:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+.scoreline{font-family:var(--disp);font-weight:800;font-size:3.4rem;line-height:1;letter-spacing:-.045em;margin-bottom:6px}
+.wrongs{border:1.5px solid var(--edge);border-radius:18px;padding:17px;margin:18px 0}
+.wrongs .r{font-size:.88rem;line-height:1.45;margin-bottom:9px}
+.wrongs .r:last-child{margin-bottom:0}
+.veil{position:fixed;inset:0;background:rgba(4,5,9,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:22px;z-index:50}
+.veil.on{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{background:#161824;border:1.5px solid rgba(255,255,255,.14);border-radius:24px;padding:26px 22px 22px;max-width:420px;width:100%;animation:pop .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.card h2{margin-bottom:12px}
+.ask{font-family:var(--disp);font-weight:800;font-size:1.06rem;letter-spacing:-.015em;color:var(--text);margin-bottom:15px}
+.qquote{font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,6vw,1.7rem);line-height:1.22;letter-spacing:-.026em;border-left:3px solid var(--edge);padding-left:18px;margin-bottom:26px}
+.qscene{font-family:var(--disp);font-weight:600;font-size:clamp(1.12rem,4.9vw,1.34rem);line-height:1.32;letter-spacing:-.02em;margin-bottom:24px}
+.pull{font-family:var(--disp);font-weight:600;font-size:clamp(1.15rem,5vw,1.4rem);line-height:1.26;letter-spacing:-.022em;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:24px 0;margin:24px 0}
+.note{border:1.5px solid var(--edge);border-radius:18px;padding:18px;margin-bottom:11px}
+
+/* ---------- switch ---------- */
+.fb{border-radius:18px;padding:17px 19px;margin-top:14px;font-size:.93rem;line-height:1.48;animation:rise .3s ease}
+.fb.y{background:rgba(46,214,160,.11);border:1.5px solid rgba(46,214,160,.4)}
+.fb.n{background:rgba(255,124,124,.09);border:1.5px solid rgba(255,124,124,.34)}
+.fb b{display:block;margin-bottom:6px;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.fb.y b{color:#2ED6A0}.fb.n b{color:#ff7c7c}
+.opt.picked{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45)}
+.opt.right{border-color:#2ED6A0}
+.opt.dud{opacity:.4}
+
+.out-box{font-family:var(--ui);font-size:.86rem;line-height:1.72;background:rgba(255,255,255,.05);border:1.5px solid var(--edge);border-radius:18px;padding:18px;white-space:pre-wrap;word-break:break-word;margin-bottom:12px}
+.copied{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2ED6A0;text-align:center;height:1.2em;margin-top:11px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-h">
+  <div class="card">
+    <h2 id="veil-h">Nothing here is the right answer.</h2>
+    <p class="sm dim">Every option is something a real leader would actually say. Not one of them is the clever choice, and every single one costs you something.</p>
+    <p class="sm dim">There is nothing to work out here and nobody is marking it. Say what you'd really say, not what you think you should.</p>
+    <button class="btn" onclick="closeVeil()" style="margin-top:8px">Got it</button>
+  </div>
+</div>
+
+<div class="veil" id="veil2" role="dialog" aria-modal="true" aria-labelledby="veil2-h">
+  <div class="card">
+    <h2 id="veil2-h">Nobody good only has one.</h2>
+    <p class="sm dim">Goleman's finding was that the strongest leaders had several of these, and switched between them depending on what the situation needed.</p>
+    <p class="sm dim">So the real skill is working out what a situation needs from you.</p>
+    <button class="btn" onclick="closeVeil2()" style="margin-top:8px">Got it</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="screen on" id="s-open">
+  <div class="eyebrow">Grade 11 · Leading with influence</div>
+  <h1>You already have a leadership style.</h1>
+  <p>Every time you've been in a group that had to get something done, you've done a particular thing. You've just never had a name for it.</p>
+  <p class="dim">Nine situations. Watch the bottom of the screen as you go. Something builds, and you'll find out what it is at the end.</p>
+  <button class="btn" onclick="openVeil()">Start</button>
+</section>
+
+<section class="screen" id="s-run">
+  <div class="tick" id="tick"></div>
+  <div class="ctx" id="s-ctx"></div>
+  <div class="sit" id="s-text"></div>
+  <div class="ask">What do you say?</div>
+  <div id="s-opts"></div>
+  <div class="sig" id="sig"></div>
+  <div class="sig-l" id="sig-l">something is building</div>
+</section>
+
+<section class="screen" id="s-teach">
+  <div id="t-body"></div>
+  <button class="btn inv" onclick="teachNext()" id="t-btn" style="margin-top:24px">Next</button>
+</section>
+
+<section class="screen" id="s-result">
+  <div class="eyebrow">Your result</div>
+  <div id="r-body"></div>
+  <button class="btn" onclick="openVeil2()" style="margin-top:8px">Now use them</button>
+</section>
+
+<section class="screen" id="s-taskintro">
+  <div class="eyebrow" id="ti-lab"></div>
+  <h2 id="ti-head"></h2>
+  <p class="dim" id="ti-intro"></p>
+  <button class="btn" onclick="beginTask()" id="ti-btn" style="margin-top:8px">Start</button>
+</section>
+
+<section class="screen" id="s-match">
+  <div class="eyebrow" id="m-num"></div>
+  <h2 id="m-head" style="margin-bottom:8px"></h2>
+  <div class="ask" id="m-ask"></div>
+  <div id="m-rows"></div>
+  <div class="mpool" id="m-pool"></div>
+  <button class="btn" id="m-btn" onclick="submitMatch()" style="margin-top:14px">Check my answers</button>
+</section>
+
+<section class="screen" id="s-score">
+  <div class="eyebrow" id="sc-lab"></div>
+  <div class="scoreline" id="sc-num"></div>
+  <h2 id="sc-head"></h2>
+  <div id="sc-body"></div>
+  <button class="btn" id="sc-btn" onclick="afterScore()"></button>
+</section>
+
+<section class="screen" id="s-task">
+  <div class="eyebrow" id="q-num"></div>
+  <div id="q-stem"></div>
+  <div class="ask" id="q-ask"></div>
+  <div id="q-opts"></div>
+  <div id="q-fb"></div>
+  <button class="btn" id="q-btn" onclick="nextItem()" style="display:none;margin-top:16px">Next</button>
+</section>
+
+<section class="screen" id="s-close">
+  <div class="eyebrow">Finished</div>
+  <div id="c-body"></div>
+</section>
+
+</div>
+
+<script>
+/* ============================================================
+   WHAT KIND OF LEADER ARE YOU · Grade 11
+   Styles: Goleman's six leadership styles (HBR, 2000).
+   9 situations x 4 options, every style offered exactly 6 times,
+   so the tally measures the scholar and not the exposure.
+   The live signature is deliberately unlabelled during the run.
+   ============================================================ */
+
+var STYLES = {
+  commanding: {
+    name: "Commanding",
+    also: "Sometimes called coercive",
+    bg: "#A81E24",
+    lit: "#FF5C5C",
+    said: "Do what I tell you.",
+    what: "You take over and start handing out jobs. Decisions get made fast and everyone knows where they stand.",
+    works: "When something's actually on fire and there are two days left.",
+    costs: "People stop offering ideas. Goleman found this one damages a group's mood more than any of the others when it's the only one you use.",
+    tell: "You get frustrated explaining. You'd rather just decide.",
+    growth: "Somewhere this term there is a decision nobody is making. That one is yours to take."
+  },
+  visionary: {
+    name: "Visionary",
+    also: "Sometimes called authoritative",
+    bg: "#4A31C7",
+    lit: "#8B7BFF",
+    said: "Come with me. Here's why.",
+    what: "You sell people on why the thing matters, and let them work out how.",
+    works: "When the group has lost the plot and needs a reason to care again.",
+    costs: "It falls flat if you're not the most experienced person in the room. And if there's nothing behind the big speech, people stop believing it.",
+    tell: "You're better at the big speech than the admin.",
+    growth: "The people around you have forgotten why. Somebody has to say it out loud, and it may as well be you."
+  },
+  affiliative: {
+    name: "Affiliative",
+    also: "People first",
+    bg: "#0B6B4E",
+    lit: "#2ED6A0",
+    said: "Are we all okay?",
+    what: "You look after the group. People feel alright, and arguments get sorted out early.",
+    works: "When trust is broken, or someone's struggling and everyone can tell.",
+    costs: "Nobody says anything when the work is bad, because it would spoil the mood. Use only this and you get a happy group that delivers nothing.",
+    tell: "You notice who's gone quiet before you notice what's late.",
+    growth: "Somebody in one of your groups is struggling and nobody has asked. It is the cheapest thing on this list to do."
+  },
+  democratic: {
+    name: "Democratic",
+    also: "Consensus first",
+    bg: "#134E86",
+    lit: "#4FA3FF",
+    said: "What does everyone think?",
+    what: "You ask people what they think and actually use it, so they mean it when they agree.",
+    works: "When you've got no authority and you need people to actually want to. So, most of Grade 11.",
+    costs: "Meetings that go nowhere and decisions that never land. It falls apart when the group doesn't know enough to have a useful opinion.",
+    tell: "You're uncomfortable deciding anything without checking first.",
+    growth: "There is a call coming where you genuinely do not know best. Give that one to the room."
+  },
+  pacesetting: {
+    name: "Pacesetting",
+    also: "Lead by example",
+    bg: "#A8500C",
+    lit: "#FFA24C",
+    said: "Watch. I'll do it.",
+    what: "You set the bar very high and show people rather than tell them. Usually fast.",
+    works: "When the group is already good and motivated and just needs to move quicker.",
+    costs: "The second most damaging style in Goleman's research. People stop trying, because you'll redo it anyway. And you end up carrying the whole thing.",
+    tell: "It's quicker to do it yourself, and you're usually right about that.",
+    growth: "There is something you have now explained three times. Do the first one yourself, properly, where they can see it."
+  },
+  coaching: {
+    name: "Coaching",
+    also: "Develop the person",
+    bg: "#8C2F66",
+    lit: "#FF7BC2",
+    said: "Try it. I'll help.",
+    what: "You build the person as well as the job. You explain instead of fixing.",
+    works: "When there's time, and someone actually wants to get better.",
+    costs: "Slow. Useless on someone who isn't interested. The work can end up late while you're being patient.",
+    tell: "You end up explaining when it'd be quicker to take over.",
+    growth: "Somebody near you wants to be able to do what you do. Give them the slow version."
+  }
+};
+
+var ORDER = ['commanding','visionary','affiliative','democratic','pacesetting','coaching'];
+
+var SITUATIONS = [
+  { ctx:'Monday',
+    text:"First meeting of your group project. Nobody's saying anything. Everyone's waiting for someone else to start.",
+    opts:[
+      {s:'commanding',  t:'Right. You do the intro, you do the research, I\'ll do the rest.'},
+      {s:'visionary',   t:'Let me tell you why this one\'s actually worth doing properly.'},
+      {s:'affiliative', t:'Before we start, how\'s everyone doing? What else is on this week?'},
+      {s:'democratic',  t:'What does everyone want to take on?'} ] },
+
+  { ctx:'Two days to go',
+    text:'A big piece of your group project is missing, and the person who had it has gone quiet.',
+    opts:[
+      {s:'commanding',  t:'Send me what you\'ve got, now. I\'m making the calls from here.'},
+      {s:'visionary',   t:'Remember what we said this was for. Two days. We can still land it.'},
+      {s:'pacesetting', t:'Leave it. I\'ll do it myself tonight.'},
+      {s:'coaching',    t:'Show me where you got stuck and we\'ll work through it.'} ] },
+
+  { ctx:'Third time this term',
+    text:"Someone in your group hasn't done their part. Again.",
+    opts:[
+      {s:'commanding',  t:'You\'ve got until Friday. That\'s it.'},
+      {s:'affiliative', t:'Is something going on? You haven\'t been yourself.'},
+      {s:'democratic',  t:'Let\'s decide as a group how we deal with this.'},
+      {s:'pacesetting', t:'Don\'t worry about it. I\'ve already redone it.'} ] },
+
+  { ctx:'A whole year ahead',
+    text:"You're mentoring six Grade 8s this year, helping them settle into high school. It's the first session and none of them have said a word.",
+    opts:[
+      {s:'visionary',   t:'Here\'s what I want this to be by the end of the year.'},
+      {s:'affiliative', t:'Let\'s go round. Everyone says one thing about their week.'},
+      {s:'democratic',  t:'What do you actually want out of these sessions?'},
+      {s:'coaching',    t:'Pick one thing you want to get better at. I\'ll help you with it.'} ] },
+
+  { ctx:'One week left',
+    text:"The fundraiser you're running is well behind target, and everybody knows it.",
+    opts:[
+      {s:'commanding',  t:'Everyone sells ten tickets. No exceptions.'},
+      {s:'democratic',  t:'Get everyone in a room. Let\'s work out what\'s not working.'},
+      {s:'pacesetting', t:'I\'ll sell thirty myself and show what\'s possible.'},
+      {s:'coaching',    t:'Let me go through the pitch with whoever\'s finding it hard.'} ] },
+
+  { ctx:'Ten days to the next fixture',
+    text:'Your team lost badly on Saturday. Nobody wants to be at practice.',
+    opts:[
+      {s:'visionary',   t:'That\'s not who we are. Here\'s where we\'re going.'},
+      {s:'affiliative', t:'Nobody\'s talking about that game today. We\'re just going to be together.'},
+      {s:'pacesetting', t:'Extra sessions. I\'ll be at every one.'},
+      {s:'coaching',    t:'Everyone picks one thing to work on this week. Just one.'} ] },
+
+  { ctx:'In front of everyone',
+    text:"Two people in the group you're leading are arguing, and it's getting personal.",
+    opts:[
+      {s:'commanding',  t:'Stop. We\'re doing it this way. Move on.'},
+      {s:'visionary',   t:'You both want the same thing here. Let me remind you what it is.'},
+      {s:'affiliative', t:'Let\'s take five. I\'ll speak to each of you.'},
+      {s:'pacesetting', t:'I\'ll take that part over. You two focus somewhere else.'} ] },
+
+  { ctx:'Halfway through',
+    text:'Someone in your group project is much better at this than you are, and everyone can see it.',
+    opts:[
+      {s:'affiliative', t:'I don\'t want to make it weird. I\'ll hang back.'},
+      {s:'democratic',  t:"Let's let the group decide who does what."},
+      {s:'pacesetting', t:'Fine. I\'ll raise my own game to match.'},
+      {s:'coaching',    t:'I\'m going to ask them to teach the rest of us.'} ] },
+
+  { ctx:'It might not happen at all',
+    text:'The thing you started is drifting. The group chat has been quiet for four days.',
+    opts:[
+      {s:'commanding',  t:'I\'m calling it. New plan, and here\'s who does what.'},
+      {s:'visionary',   t:'Let me remind everyone what this was for in the first place.'},
+      {s:'democratic',  t:'Let\'s be honest about whether we still want this.'},
+      {s:'coaching',    t:'I\'ll sit with each person and find out what they need.'} ] }
+];
+
+var TASKS = [
+  {
+    "id": "match",
+    "type": "match",
+    "lab": "Task 1 of 3",
+    "head": "Match them up.",
+    "ask": "Tap a row, then tap the style that fits it.",
+    "intro": "This part does have right answers. Six definitions, six styles. You need four of six to move on.",
+    "pairs": [
+      {
+        "d": "Makes the decision and hands out the jobs.",
+        "right": "commanding",
+        "hint": "Nobody is asked, nobody is taught, nobody is shown."
+      },
+      {
+        "d": "Sells people on where this is going, and lets them work out how.",
+        "right": "visionary",
+        "hint": "The how is missing on purpose."
+      },
+      {
+        "d": "Puts the people first and keeps the group together.",
+        "right": "affiliative",
+        "hint": "The work is not mentioned once."
+      },
+      {
+        "d": "Asks the group what they think, and actually uses it.",
+        "right": "democratic",
+        "hint": "The answer comes from the room, not from the leader."
+      },
+      {
+        "d": "Sets the standard by doing it themselves, fast and well.",
+        "right": "pacesetting",
+        "hint": "The leader is the one doing the work."
+      },
+      {
+        "d": "Builds the person, even when that makes the job slower.",
+        "right": "coaching",
+        "hint": "Slow is the price. Somebody ends up able to do something."
+      }
+    ]
+  },
+  {
+    "id": "name",
+    "lab": "Task 2 of 3",
+    "head": "Name it.",
+    "ask": "Which style is this?",
+    "intro": "Six short moments, each one a leader doing a single thing. Work out which style you're looking at. You need four of six.",
+    "quoted": true,
+    "items": [
+      {
+        "stem": "I've put the running order on the wall. Your name's next to Thursday.",
+        "right": "commanding",
+        "opts": [
+          "commanding",
+          "democratic",
+          "coaching",
+          "pacesetting"
+        ],
+        "why": "A decision, already made, delivered. No why and no discussion.",
+        "no": "Nothing is being asked, taught or explained here. It's just being told.",
+        "hint": "Nobody was asked, taught or shown. What is left?"
+      },
+      {
+        "stem": "Before we start, how's everyone doing? Anyone drowning this week?",
+        "right": "affiliative",
+        "opts": [
+          "affiliative",
+          "democratic",
+          "coaching",
+          "visionary"
+        ],
+        "why": "The people come before the task. Nothing about the work has been mentioned yet.",
+        "no": "It sounds like a question, but nothing is being decided and nobody is being taught. It's a check on people.",
+        "hint": "The work has not come up yet at all."
+      },
+      {
+        "stem": "By December I want people asking to be part of this. That's what we're building.",
+        "right": "visionary",
+        "opts": [
+          "visionary",
+          "commanding",
+          "pacesetting",
+          "affiliative"
+        ],
+        "why": "A picture of where this is going, with no instructions about how to get there.",
+        "no": "Notice there's no job in that sentence. Nobody's been told what to do, or shown, or asked.",
+        "hint": "A picture of the future, and no instructions."
+      },
+      {
+        "stem": "I've redone the poster. That's the standard we're going for.",
+        "right": "pacesetting",
+        "opts": [
+          "pacesetting",
+          "coaching",
+          "commanding",
+          "visionary"
+        ],
+        "why": "The standard is shown by doing it, not explained. And it's already been done for them.",
+        "no": "Nobody is being built here, and nobody has been told what to do next. They've been shown.",
+        "hint": "The leader has already done the work themselves."
+      },
+      {
+        "stem": "What should we do about Saturday? I honestly don't know.",
+        "right": "democratic",
+        "opts": [
+          "democratic",
+          "affiliative",
+          "coaching",
+          "commanding"
+        ],
+        "why": "A real question with a real gap behind it. The answer is genuinely going to come from the room.",
+        "no": "This isn't about how anyone is feeling, and nobody is being developed. It's asking the group to decide.",
+        "hint": "The answer is going to come out of the room."
+      },
+      {
+        "stem": "You're going to be bad at this for about two weeks. Do it anyway, and I'll be there.",
+        "right": "coaching",
+        "opts": [
+          "coaching",
+          "affiliative",
+          "visionary",
+          "pacesetting"
+        ],
+        "why": "Building the person, and openly accepting that it will be slow and bad first.",
+        "no": "It's warm, but the point isn't the relationship. The point is that they end up able to do it.",
+        "hint": "Somebody is being built, and it is going to be slow."
+      }
+    ],
+    "type": "mcq"
+  },
+  {
+    "id": "needs",
+    "lab": "Task 3 of 3",
+    "head": "What does it need.",
+    "ask": "Which style does this need?",
+    "intro": "Hardest one. Four situations. This time work out which style the situation is asking for. You need three of four.",
+    "quoted": false,
+    "items": [
+      {
+        "stem": "The event is tomorrow. The sound system hasn't arrived and nobody knows who was meant to book it.",
+        "right": "commanding",
+        "opts": [
+          "commanding",
+          "democratic",
+          "coaching",
+          "affiliative"
+        ],
+        "why": "A real emergency is the one place this is the right call. There's no time to ask anyone, and everyone would rather someone just decided.",
+        "no": "Asking the group what they think, with eighteen hours left, isn't democratic. It's avoiding the call.",
+        "hint": "How much time is there to consult anybody?"
+      },
+      {
+        "stem": "Nobody in your group remembers why they signed up any more. The work is getting done badly and slowly.",
+        "right": "visionary",
+        "opts": [
+          "visionary",
+          "pacesetting",
+          "commanding",
+          "democratic"
+        ],
+        "why": "They've forgotten why they're doing it, so nothing about how they work will help. This is the exact spot where Goleman found visionary lifts a group more than any other style.",
+        "no": "Working harder in front of them, or handing out instructions, treats this like they're not trying hard enough. They are. They just don't care any more.",
+        "hint": "Is this a how problem or a why problem?"
+      },
+      {
+        "stem": "Two people in your group had a real argument last week. Everyone is being polite and nothing is moving.",
+        "right": "affiliative",
+        "opts": [
+          "affiliative",
+          "commanding",
+          "pacesetting",
+          "visionary"
+        ],
+        "why": "Nothing else works until the group is okay with each other again. This is exactly where affiliative is worth the most.",
+        "no": "Pushing everyone harder, or giving orders to a group that isn't really speaking, just buries it.",
+        "hint": "What has to be repaired before any work can move?"
+      },
+      {
+        "stem": "A Grade 9 you mentor wants to run their own thing next year. There's a whole term to work with.",
+        "right": "coaching",
+        "opts": [
+          "coaching",
+          "pacesetting",
+          "commanding",
+          "democratic"
+        ],
+        "why": "There's time, and someone who actually wants to get better. That's the only situation where going slow pays off.",
+        "no": "Showing them how it's done is faster and teaches them nothing.",
+        "hint": "There is time, and somebody who wants it. What does that make possible?"
+      }
+    ],
+    "type": "mcq"
+  }
+];
+
+var S = { picks:[], results:[], lastPass:false };
+var idx=0, tIdx=0, tk=0, qi=0, hits=0, busy=false;
+var wrong=[], qOrder=[], mOrder=[], assign={}, sel=null;
+
+function show(id){
+  var a=document.querySelectorAll('.screen');
+  for(var i=0;i<a.length;i++) a[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function err(id,on){ document.getElementById(id).classList.toggle('on',on); }
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ---------- run ---------- */
+function openVeil(){ document.getElementById('veil').classList.add('on'); }
+function openVeil2(){ document.getElementById('veil2').classList.add('on'); }
+function closeVeil2(){ document.getElementById('veil2').classList.remove('on'); startTasks(); }
+function closeVeil(){ document.getElementById('veil').classList.remove('on'); start(); }
+function start(){
+  S.picks=[]; idx=0;
+
+  var t='';
+  for(var i=0;i<SITUATIONS.length;i++) t+='<div class="tk" id="tk'+i+'"></div>';
+  document.getElementById('tick').innerHTML=t;
+
+  var g='';
+  for(var j=0;j<ORDER.length;j++){
+    g+='<div class="sg" id="sg-'+ORDER[j]+'" style="background:'+STYLES[ORDER[j]].lit+';color:'+STYLES[ORDER[j]].lit+'"></div>';
+  }
+  document.getElementById('sig').innerHTML=g;
+  show('s-run'); renderSit();
+}
+function renderSit(){
+  var s=SITUATIONS[idx];
+  document.getElementById('s-ctx').textContent=s.ctx;
+  document.getElementById('s-text').textContent=s.text;
+  var order=shuffle(s.opts.slice()), html='';
+  for(var i=0;i<order.length;i++){
+    html+='<button class="opt" id="o'+i+'" onclick="choose(\''+order[i].s+'\','+i+')">'+esc(order[i].t)+'</button>';
+  }
+  document.getElementById('s-opts').innerHTML=html;
+  busy=false;
+  window.scrollTo(0,0);
+}
+function choose(styleId,btn){
+  if(busy) return; busy=true;
+  S.picks.push(styleId);
+  document.getElementById('tk'+idx).classList.add('on');
+
+  var b=document.querySelectorAll('#s-opts .opt');
+  for(var i=0;i<b.length;i++) b[i].setAttribute('disabled','');
+  document.getElementById('o'+btn).classList.add('flash');
+
+  var bar=document.getElementById('sg-'+styleId);
+  var n=tally()[styleId];
+  bar.style.height=(3 + n*6)+'px';
+  bar.classList.add('hit');
+  setTimeout(function(){ bar.classList.remove('hit'); },600);
+
+  if(idx===0) document.getElementById('sig-l').textContent='still building';
+  if(idx===5) document.getElementById('sig-l').textContent='nearly there';
+
+  idx++;
+  setTimeout(function(){
+    if(idx<SITUATIONS.length) renderSit(); else { tIdx=-1; teachNext(); }
+  },620);
+}
+
+/* ---------- tally ---------- */
+function tally(){
+  var t={};
+  for(var i=0;i<ORDER.length;i++) t[ORDER[i]]=0;
+  for(var j=0;j<S.picks.length;j++) t[S.picks[j]]++;
+  return t;
+}
+function ranked(){
+  var t=tally(), arr=[];
+  for(var i=0;i<ORDER.length;i++) arr.push({id:ORDER[i],n:t[ORDER[i]]});
+  arr.sort(function(a,b){ return b.n-a.n; });
+  return arr;
+}
+
+/* ---------- colour worlds ---------- */
+function teachNext(){
+  tIdx++;
+  if(tIdx===0){ intro(); return; }
+  if(tIdx>ORDER.length){ document.body.classList.remove('world'); buildResult(); return; }
+
+  var id=ORDER[tIdx-1], st=STYLES[id], n=tally()[id];
+  document.body.style.setProperty('--world', st.bg);
+  document.body.classList.add('world');
+
+  var line = n===0 ? 'You did not reach for this once.'
+           : n===1 ? 'You reached for this once, out of nine.'
+           : 'You reached for this ' + n + ' times, out of nine.';
+
+  document.getElementById('t-body').innerHTML=
+    '<div class="world-num">Style '+tIdx+' of 6</div>'+
+    '<div class="said">' + st.said + '</div>'+
+    '<div class="wname">' + st.name + ' · ' + st.also + '</div>'+
+    '<div class="tallybox"><b id="tcount">0</b><span>'+line+'</span></div>'+
+    '<div class="wtext">'+st.what+'</div>'+
+    '<div class="wrow"><b>Works when</b><span>'+st.works+'</span></div>'+
+    '<div class="wrow"><b>What it costs</b><span>'+st.costs+'</span></div>'+
+    '<div class="wrow"><b>How you know it is you</b><span>'+st.tell+'</span></div>';
+  document.getElementById('t-btn').className='btn inv';
+  document.getElementById('t-btn').textContent = tIdx===ORDER.length ? 'See your result' : 'Next style';
+  show('s-teach');
+  countUp(n);
+}
+function countUp(target){
+  var el=document.getElementById('tcount');
+  if(!el) return;
+  if(target===0){ el.textContent='0'; return; }
+  var v=0;
+  var iv=setInterval(function(){
+    v++; el.textContent=v;
+    if(v>=target) clearInterval(iv);
+  },110);
+}
+function intro(){
+  document.body.classList.remove('world');
+  document.getElementById('t-body').innerHTML=
+    '<div class="eyebrow">Before your result</div>'+
+    '<h2>Every one of those had a name.</h2>'+
+    '<p>You were choosing between six leadership styles. They come from Daniel Goleman\u2019s research, published in the Harvard Business Review in 2000, and they\u2019re still the most widely taught set there is.</p>'+
+    '<p>Two things before you see yours.</p>'+
+    '<div class="note"><h3>None of them is the good one.</h3>'+
+      '<p class="sm dim" style="margin:0">Each one is the right call in some situations and costs you in others. There\u2019s no good result here and no bad one.</p></div>'+
+    '<div class="note"><h3>This measured how you see yourself.</h3>'+
+      '<p class="sm dim" style="margin:0">You picked from a list, in a quiet room, with nothing at stake. Worth knowing. Still not the same as what you do at 6pm on a Thursday when it\u2019s going wrong.</p></div>';
+  document.getElementById('t-btn').className='btn';
+  document.getElementById('t-btn').textContent='Show me the six';
+  show('s-teach');
+}
+
+/* ---------- result ---------- */
+function buildResult(){
+  var r=ranked();
+  var primary=r[0], secondary=r[1], blind=r[r.length-1];
+  var bars='';
+  for(var i=0;i<r.length;i++){
+    var st=STYLES[r[i].id];
+    bars+='<div class="brow"><div class="bname">'+st.name+'</div>'+
+      '<div class="btrack"><i style="width:'+(r[i].n/9*100)+'%;background:'+st.lit+';animation-delay:'+(i*0.07)+'s"></i></div>'+
+      '<div class="bval">'+r[i].n+'</div></div>';
+  }
+  var blindLine = blind.n===0
+    ? 'You didn\u2019t use it once in nine situations. There are groups that need exactly this, and right now you don\u2019t reach for it.'
+    : 'You used it once. It\u2019s in there somewhere, but it isn\u2019t where you go first.';
+
+  document.getElementById('r-body').innerHTML=
+    '<h2>This is what you were building.</h2>'+
+    '<div class="chart">'+bars+'</div>'+
+    '<div class="res" style="border-left-color:'+STYLES[primary.id].lit+'">'+
+      '<div class="lab">You go here first</div><div class="nm">'+STYLES[primary.id].name+'</div>'+
+      '<p class="sm dim" style="margin:0">'+STYLES[primary.id].what+' The cost: '+STYLES[primary.id].costs+'</p></div>'+
+    '<div class="res" style="border-left-color:'+STYLES[secondary.id].lit+'">'+
+      '<div class="lab">Your second</div><div class="nm">'+STYLES[secondary.id].name+'</div>'+
+      '<p class="sm dim" style="margin:0">'+STYLES[secondary.id].what+'</p></div>'+
+    '<div class="res" style="border-left-color:'+STYLES[blind.id].lit+'">'+
+      '<div class="lab">Your blind spot</div><div class="nm">'+STYLES[blind.id].name+'</div>'+
+      '<p class="sm dim" style="margin:0">'+blindLine+'</p></div>'+
+    '';
+  show('s-result');
+}
+
+/* ---------- the four tasks ---------- */
+function pass(t){ var len = t.type==='match' ? t.pairs.length : t.items.length; return Math.ceil(len*0.66); }
+function startTasks(){ tk=0; S.results=[]; taskIntro(); }
+function taskIntro(){
+  var t=TASKS[tk];
+  document.getElementById('ti-lab').textContent=t.lab;
+  document.getElementById('ti-head').textContent=t.head;
+  document.getElementById('ti-intro').textContent=t.intro;
+  document.getElementById('ti-btn').textContent = tk===0 ? 'Start' : 'Next task';
+  show('s-taskintro');
+}
+function beginTask(){
+  var t=TASKS[tk];
+  hits=0; wrong=[];
+  if(t.type==='match'){ renderMatch(); return; }
+  qi=0; qOrder=shuffle(t.items.slice());
+  renderItem();
+}
+
+/* --- match --- */
+function renderMatch(){
+  var t=TASKS[tk];
+  assign={}; sel=null;
+  document.getElementById('m-num').textContent=t.lab;
+  document.getElementById('m-head').textContent=t.head;
+  document.getElementById('m-ask').textContent=t.ask;
+  mOrder=shuffle(t.pairs.slice());
+  drawMatch();
+  show('s-match');
+}
+function drawMatch(){
+  var h='';
+  for(var i=0;i<mOrder.length;i++){
+    var a=assign[i];
+    h+='<div class="mrow'+(sel===i?' sel':'')+'" onclick="tapRow('+i+')">'+
+       '<div class="d">'+esc(mOrder[i].d)+'</div>'+
+       '<div class="slot'+(a?'':' empty')+'"'+(a?' style="color:'+STYLES[a].lit+'"':'')+'>'+(a?STYLES[a].name:'tap')+'</div></div>';
+  }
+  document.getElementById('m-rows').innerHTML=h;
+  var used={}; for(var k in assign) used[assign[k]]=1;
+  var c='';
+  for(var j=0;j<ORDER.length;j++){
+    var sid=ORDER[j];
+    c+='<button class="mchip'+(used[sid]?' used':'')+'" onclick="tapChip(\''+sid+'\')">'+STYLES[sid].name+'</button>';
+  }
+  document.getElementById('m-pool').innerHTML=c;
+  document.getElementById('m-btn').style.display = (Object.keys(assign).length===mOrder.length) ? 'block' : 'none';
+}
+function tapRow(i){
+  if(assign[i]){ delete assign[i]; sel=i; } else { sel = (sel===i? null : i); }
+  drawMatch();
+}
+function tapChip(sid){
+  var target=sel;
+  if(target===null||target===undefined){
+    for(var i=0;i<mOrder.length;i++) if(!assign[i]){ target=i; break; }
+  }
+  if(target===null||target===undefined) return;
+  assign[target]=sid; sel=null; drawMatch();
+}
+function submitMatch(){
+  hits=0; wrong=[];
+  for(var i=0;i<mOrder.length;i++){
+    if(assign[i]===mOrder[i].right) hits++;
+    else wrong.push({got:assign[i], right:mOrder[i].right, stem:mOrder[i].d, hint:mOrder[i].hint});
+  }
+  showScore(mOrder.length);
+}
+
+/* --- mcq --- */
+function renderItem(){
+  var t=TASKS[tk], it=qOrder[qi];
+  document.getElementById('q-num').textContent=t.head.replace('.','')+' \u00b7 '+(qi+1)+' of '+qOrder.length;
+  document.getElementById('q-stem').innerHTML = t.quoted
+    ? '<div class="qquote">\u201c'+esc(it.stem)+'\u201d</div>'
+    : '<div class="qscene">'+esc(it.stem)+'</div>';
+  var order=shuffle(it.opts.slice()), html='';
+  for(var i=0;i<order.length;i++){
+    html+='<button class="opt" id="q'+order[i]+'" onclick="answerItem(\''+order[i]+'\')">'+STYLES[order[i]].name+'</button>';
+  }
+  document.getElementById('q-ask').textContent=t.ask;
+  document.getElementById('q-opts').innerHTML=html;
+  document.getElementById('q-fb').innerHTML='';
+  document.getElementById('q-btn').style.display='none';
+  show('s-task');
+}
+function answerItem(pick){
+  var t=TASKS[tk], it=qOrder[qi], ok=(pick===it.right);
+  if(ok) hits++; else wrong.push({got:pick, right:it.right, stem:it.stem, hint:it.hint});
+  var btns=document.querySelectorAll('#q-opts .opt');
+  for(var i=0;i<btns.length;i++){ btns[i].setAttribute('disabled',''); btns[i].classList.add('dud'); }
+  var pk=document.getElementById('q'+pick); pk.classList.add('picked'); pk.classList.remove('dud');
+  var rt=document.getElementById('q'+it.right); rt.classList.add('right'); rt.classList.remove('dud');
+  document.getElementById('q-fb').innerHTML = ok
+    ? '<div class="fb y"><b>Yes</b>'+it.why+'</div>'
+    : '<div class="fb n"><b>No. That one is '+STYLES[it.right].name+'.</b>'+it.why+' '+it.no+'</div>';
+  document.getElementById('q-btn').style.display='block';
+  document.getElementById('q-btn').textContent = (qi===qOrder.length-1) ? 'See your score' : 'Next';
+}
+function nextItem(){
+  qi++;
+  if(qi<qOrder.length){ renderItem(); return; }
+  showScore(qOrder.length);
+}
+
+/* --- score gate --- */
+function showScore(total){
+  var t=TASKS[tk], need=pass(t), ok=(hits>=need);
+  document.getElementById('sc-lab').textContent=t.head.replace('.','');
+  document.getElementById('sc-num').textContent=hits+' / '+total;
+  document.getElementById('sc-num').style.color = ok ? '#2ED6A0' : '#ff7c7c';
+  document.getElementById('sc-head').textContent = ok
+    ? (hits===total ? 'All of them.' : 'That will do.')
+    : 'Not quite enough.';
+  var body='';
+  if(!ok) body+='<p>You need '+need+' out of '+total+'. Here are the ones you missed, with a nudge. The answers are not in here, so have a proper think before you go again.</p>';
+  if(wrong.length){
+    body+='<div class="wrongs">';
+    for(var i=0;i<wrong.length;i++){
+      var w=wrong[i];
+      var stem='\u201c'+esc(w.stem.length>82?w.stem.slice(0,82)+'\u2026':w.stem)+'\u201d';
+      body+= ok
+        ? '<div class="r">'+stem+'<br><span style="color:'+STYLES[w.right].lit+';font-weight:700">'+STYLES[w.right].name+'</span>'+
+          (w.got?'<span class="dim">, not '+STYLES[w.got].name+'</span>':'')+'</div>'
+        : '<div class="r">'+stem+'<br><span class="dim">'+esc(w.hint||'Read it again and ask what is actually happening.')+'</span></div>';
+    }
+    body+='</div>';
+  }
+  if(ok && !wrong.length) body+='<p class="dim">Straight through. On to the next one.</p>';
+  document.getElementById('sc-body').innerHTML=body;
+  document.getElementById('sc-btn').textContent = ok
+    ? (tk===TASKS.length-1 ? 'Finish' : 'Next task')
+    : 'Try this one again';
+  S.lastPass=ok;
+  if(ok) S.results[tk]={h:hits,t:total};
+  show('s-score');
+}
+function afterScore(){
+  if(!S.lastPass){ beginTask(); return; }
+  tk++;
+  if(tk<TASKS.length){ taskIntro(); return; }
+  buildClose();
+}
+
+/* ---------- close ---------- */
+function scoreRows(){
+  var h='', th=0, tt=0;
+  for(var i=0;i<TASKS.length;i++){
+    var g=S.results[i]||{h:0,t:0}; th+=g.h; tt+=g.t;
+    h+='<div class="brow"><div class="bname" style="width:132px">'+TASKS[i].head.replace('.','')+'</div>'+
+       '<div class="btrack"><i style="width:'+(g.t?g.h/g.t*100:0)+'%;background:#2ED6A0;animation-delay:'+(i*0.07)+'s"></i></div>'+
+       '<div class="bval">'+g.h+'/'+g.t+'</div></div>';
+  }
+  return {html:h, h:th, t:tt};
+}
+function buildClose(){
+  var r=ranked(), sc=scoreRows(), first=r[0].id, blind=r[r.length-1].id;
+  document.getElementById('c-body').innerHTML=
+    '<h2>You got '+sc.h+' of '+sc.t+'.</h2>'+
+    '<div class="chart">'+sc.html+'</div>'+
+    '<div class="res" style="border-left-color:'+STYLES[first].lit+'">'+
+      '<div class="lab">You go here first</div>'+
+      '<div class="nm" style="margin-bottom:0">'+STYLES[first].name+'</div></div>'+
+    '<div class="res" style="border-left-color:'+STYLES[blind].lit+'">'+
+      '<div class="lab">Your blind spot, and where to use it</div>'+
+      '<div class="nm">'+STYLES[blind].name+'</div>'+
+      '<p class="sm dim" style="margin:0">'+STYLES[blind].growth+'</p></div>'+
+    '<p class="dim">Nobody changes how they lead just by deciding to. It changes when you notice, in the middle of something, that it needs something else from you.</p>'+
+    '<div class="note"><h3>Hold on to those two names.</h3>'+
+      '<p class="sm dim" style="margin:0">The next activity asks you for both of them in the first thirty seconds.</p></div>'+
+    '<p class="dim" style="margin-top:18px">Click Done on the top right of your screen to continue.</p>';
+  show('s-close');
+}
+</script>
+</body>
+</html>
